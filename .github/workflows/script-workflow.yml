@@ -51,3 +51,18 @@ jobs:
 
       - name: Execute Test Script
         run: ./scripts/my-script.sh
+
+      # --- DEPLOY STAGE ---
+      - name: Install zip utility
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip
+
+      - name: Create a deployable ZIP archive
+        run: zip -r workflow_script_package.zip scripts/
+
+      - name: Upload ZIP file as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: script-artifact
+          path: workflow_script_package.zip
