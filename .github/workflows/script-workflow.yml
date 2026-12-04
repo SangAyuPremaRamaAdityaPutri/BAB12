@@ -25,3 +25,20 @@ jobs:
 
       - name: Ensure script is executable
         run: chmod +x scripts/my-script.sh
+
+      # --- LINTING STAGE ---
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+
+      - name: Run ShellCheck on the script
+        run: shellcheck scripts/my-script.sh
+
+      # --- SECURITY STAGE ---
+      - name: Install Flawfinder
+        run: |
+          sudo apt-get install -y flawfinder
+
+      - name: Run Flawfinder security scan
+        run: flawfinder scripts/my-script.sh
