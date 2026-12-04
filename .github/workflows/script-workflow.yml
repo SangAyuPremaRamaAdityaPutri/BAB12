@@ -20,9 +20,11 @@ jobs:
       REQUIRED_VAR: "workflow_value"
 
     steps:
+      # CHECKOUT
       - name: Checkout repository code
         uses: actions/checkout@v4
 
+      # PERMISSION
       - name: Ensure script is executable
         run: chmod +x scripts/my-script.sh
 
@@ -42,3 +44,10 @@ jobs:
 
       - name: Run Flawfinder security scan
         run: flawfinder scripts/my-script.sh
+
+      # --- TESTING STAGE ---
+      - name: Show test message
+        run: echo "Running simple test assertion..."
+
+      - name: Execute Test Script
+        run: ./scripts/my-script.sh
